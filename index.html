@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrenador Polaco Español</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Entrenador de idiomas">
+        <aside class="control-panel">
+          <div class="brand-block">
+            <div class="mark" aria-hidden="true">PL</div>
+            <div>
+              <h1>Polaco Español</h1>
+              <p>Practica palabras, imágenes, escritura y números. Ćwicz słowa, obrazki, pisanie i liczby.</p>
+            </div>
+          </div>
+
+          <div class="panel-group" aria-label="Dirección de aprendizaje">
+            <span class="label">Dirección / Kierunek</span>
+            <div class="segmented" role="group" aria-label="Elige la dirección de traducción">
+              <button class="segment is-active" type="button" data-direction="es-pl">ES -> PL</button>
+              <button class="segment" type="button" data-direction="pl-es">PL -> ES</button>
+            </div>
+          </div>
+
+          <div class="panel-group" aria-label="Voz">
+            <span class="label">Voz / Głos</span>
+            <select class="voice-select" id="voiceSelect" aria-label="Elige la voz">
+              <option value="">Automática / Automatyczny</option>
+            </select>
+          </div>
+
+          <div class="panel-group" aria-label="Nivel de dificultad">
+            <span class="label">Nivel / Poziom</span>
+            <div class="level-list" role="group" aria-label="Elige la dificultad">
+              <button class="level is-active" type="button" data-level="beginner">
+                <span>Básico / Podstawowy</span>
+                <small>palabras diarias</small>
+              </button>
+              <button class="level" type="button" data-level="intermediate">
+                <span>Medio / Średni</span>
+                <small>más vocabulario</small>
+              </button>
+              <button class="level" type="button" data-level="advanced">
+                <span>Avanzado / Zaawansowany</span>
+                <small>más precisión</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-group stats-grid" aria-label="Puntuación actual">
+            <div>
+              <span class="stat-value" id="score">0</span>
+              <span class="stat-label">Puntos</span>
+            </div>
+            <div>
+              <span class="stat-value" id="streak">0</span>
+              <span class="stat-label">Racha</span>
+            </div>
+            <div>
+              <span class="stat-value" id="round">1</span>
+              <span class="stat-label">Turno</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="practice-area">
+          <nav class="mode-tabs" aria-label="Modos de práctica">
+            <button class="tab is-active" type="button" data-mode="words">Palabras / Słowa</button>
+            <button class="tab" type="button" data-mode="images">Imágenes / Obrazki</button>
+            <button class="tab" type="button" data-mode="writing">Escribir / Pisanie</button>
+            <button class="tab" type="button" data-mode="math">Números / Liczby</button>
+          </nav>
+
+          <section class="challenge" aria-live="polite">
+            <div class="challenge-top">
+              <span class="pill" id="modeLabel">Palabras / Słowa</span>
+              <button class="ghost-button" id="nextButton" type="button">Siguiente / Dalej</button>
+            </div>
+
+            <div class="coach-strip" aria-hidden="true">
+              <span class="coach-face">★</span>
+              <span id="coachText">Vamos. Dawaj!</span>
+            </div>
+            <div class="visual-stage" id="visualStage" aria-hidden="true"></div>
+            <p class="prompt-label" id="promptLabel">Traduce / Przetłumacz</p>
+            <div class="prompt-card">
+              <div class="prompt-cue" id="promptCue" aria-hidden="true">🏠</div>
+              <h2 id="prompt">casa</h2>
+            </div>
+            <div class="answer-zone" id="answerZone"></div>
+            <p class="feedback" id="feedback">Elige una respuesta. Wybierz odpowiedź.</p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
