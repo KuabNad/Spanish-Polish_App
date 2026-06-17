@@ -143,7 +143,12 @@ const els = {
   prompt: document.querySelector("#prompt"),
   answerZone: document.querySelector("#answerZone"),
   feedback: document.querySelector("#feedback"),
-  voiceSelect: document.querySelector("#voiceSelect")
+  voiceSelect: document.querySelector("#voiceSelect"),
+  controlPanel: document.querySelector("#controlPanel"),
+  panelOverlay: document.querySelector("#panelOverlay"),
+  panelClose: document.querySelector("#panelClose"),
+  settingsToggle: document.querySelector("#settingsToggle"),
+  mobileStatus: document.querySelector("#mobileStatus")
 };
 
 const levelOrder = ["beginner", "intermediate", "advanced"];
@@ -212,9 +217,31 @@ function renderStats() {
   els.round.textContent = state.round;
 }
 
+function renderMobileStatus() {
+  const direction = state.direction === "es-pl" ? "ES -> PL" : "PL -> ES";
+  const levelNames = {
+    beginner: "Básico",
+    intermediate: "Medio",
+    advanced: "Avanzado"
+  };
+  els.mobileStatus.textContent = `${direction} · ${levelNames[state.level]}`;
+}
+
 function setFeedback(message, kind = "") {
   els.feedback.textContent = message;
   els.feedback.className = `feedback ${kind}`;
+}
+
+function openPanel() {
+  els.controlPanel.classList.add("is-open");
+  els.panelOverlay.hidden = false;
+  document.body.classList.add("panel-open");
+}
+
+function closePanel() {
+  els.controlPanel.classList.remove("is-open");
+  els.panelOverlay.hidden = true;
+  document.body.classList.remove("panel-open");
 }
 
 function setPromptCue(value) {
@@ -528,6 +555,8 @@ document.querySelectorAll("[data-direction]").forEach((button) => {
     state.direction = button.dataset.direction;
     setActive("[data-direction]", "direction", state.direction);
     updateVoiceSelect();
+    renderMobileStatus();
+    closePanel();
     renderChallenge();
   });
 });
@@ -540,6 +569,8 @@ document.querySelectorAll("[data-level]").forEach((button) => {
   button.addEventListener("click", () => {
     state.level = button.dataset.level;
     setActive("[data-level]", "level", state.level);
+    renderMobileStatus();
+    closePanel();
     renderChallenge();
   });
 });
@@ -553,7 +584,11 @@ document.querySelectorAll("[data-mode]").forEach((button) => {
 });
 
 els.nextButton.addEventListener("click", renderChallenge);
+els.settingsToggle.addEventListener("click", openPanel);
+els.panelClose.addEventListener("click", closePanel);
+els.panelOverlay.addEventListener("click", closePanel);
 
 renderStats();
+renderMobileStatus();
 updateVoiceSelect();
 renderChallenge();

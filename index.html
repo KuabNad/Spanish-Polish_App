@@ -9,7 +9,9 @@
   <body>
     <main class="app-shell">
       <section class="workspace" aria-label="Entrenador de idiomas">
-        <aside class="control-panel">
+        <div class="panel-overlay" id="panelOverlay" hidden></div>
+        <aside class="control-panel" id="controlPanel">
+          <button class="panel-close" id="panelClose" type="button">Cerrar / Zamknij</button>
           <div class="brand-block">
             <div class="mark" aria-hidden="true">PL</div>
             <div>
@@ -68,6 +70,13 @@
         </aside>
 
         <section class="practice-area">
+          <header class="mobile-topbar">
+            <div>
+              <strong>Polaco Español</strong>
+              <span id="mobileStatus">ES -> PL · Básico</span>
+            </div>
+            <button class="settings-toggle" id="settingsToggle" type="button">Menu</button>
+          </header>
           <nav class="mode-tabs" aria-label="Modos de práctica">
             <button class="tab is-active" type="button" data-mode="words">Palabras / Słowa</button>
             <button class="tab" type="button" data-mode="images">Imágenes / Obrazki</button>
